@@ -9,6 +9,7 @@ import SignUp from "../Pages/SignUp";
 import GardenTip from "../Pages/GardenTip";
 import MyTip from "../Pages/MyTip";
 import ErrorPage from "../Pages/ErrorPage";
+import Loader from "../Components/Loader";
 
 
 const router = createBrowserRouter([
@@ -18,7 +19,9 @@ const router = createBrowserRouter([
         children: [
             {
                 path: "/",
-                Component: Home
+                loader: ()=> fetch('http://localhost:3000/gardeners/active'),
+                Component: Home,
+                hydrateFallbackElement: <Loader/> 
             },
             {
                 path: "explore-gardeners",

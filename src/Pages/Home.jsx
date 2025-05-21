@@ -3,8 +3,10 @@ import { Helmet } from "react-helmet";
 import Slider from "../Components/Slider";
 import FeaturedGardener from "../Components/FeaturedGardener";
 import TipSection from "../Components/TipSection";
+import { useLoaderData } from "react-router";
 
 const Home = () => {
+    const gardeners = useLoaderData();
   return (
     <>
       <Helmet>
@@ -16,7 +18,7 @@ const Home = () => {
       </Helmet>
       <div className="space-y-20">
         <Slider/>
-        <FeaturedGardener/>
+        <FeaturedGardener gardeners={gardeners}/>
         <TipSection/>
 
         {/* Extra Section */}
