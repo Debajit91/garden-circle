@@ -1,12 +1,37 @@
-# React + Vite
+# 🌿 GardenCircle
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live Site:** [https://gardencircle.web.app](https://gardencircle.web.app)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🌟 Features
 
-## Expanding the ESLint configuration
+- 🌱 A vibrant gardening community platform to connect enthusiasts across regions
+- 🧑‍🌾 "Featured Gardeners" section showcasing dynamic active profiles from MongoDB
+- 📅 Banner slider highlighting upcoming gardening events using SwiperJS
+- 🔐 Firebase authentication with Email/Password & Google login
+- 💬 Q&A-style sections for plant care, composting, hydroponics, and more
+- 🧩 Modular React components and responsive Tailwind UI
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 📝 Project Description
+
+**GardenCircle** is a gardening community & resource hub designed to bring together plant enthusiasts, urban gardeners, and eco-conscious learners. Users can:
+- Share gardening tips
+- Discover and contact other local gardeners
+- Join and post events
+- Explore guides on composting, balcony gardening, and more
+
+This full-stack application uses a modern frontend and a connected backend to deliver a seamless and dynamic user experience.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React, Tailwind CSS, SwiperJS
+- **Backend**: Express.js, Node.js
+- **Database**: MongoDB Atlas (with dynamic queries & status filtering)
+- **Authentication**: Firebase (Email & Google Sign-In)
+- **Deployment**: [Firebase](https://firebase.google.com/)  (for frontend), [Vercel](https://vercel.com/) (for backend)
+
