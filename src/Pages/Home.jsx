@@ -4,6 +4,8 @@ import Slider from "../Components/Slider";
 import FeaturedGardener from "../Components/FeaturedGardener";
 import TipSection from "../Components/TipSection";
 import { useLoaderData } from "react-router";
+import FeaturedPlants from "../Components/FeaturedPlants";
+import GardeningQA from "../Components/GardeningQA";
 
 const Home = () => {
     const gardeners = useLoaderData();
@@ -22,7 +24,8 @@ const Home = () => {
         <TipSection/>
 
         {/* Extra Section */}
-
+        <FeaturedPlants/>
+        <GardeningQA/>
       </div>
     </>
   );
