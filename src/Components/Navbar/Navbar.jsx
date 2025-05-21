@@ -55,7 +55,7 @@ const Navbar = () => {
     </>
   );
   return (
-    <div className="rounded-xl navbar bg-gradient-to-r from-green-200 via-green-600 to-green-900 shadow-md">
+    <div className="rounded-xl navbar bg-gradient-to-r from-green-200 via-green-600 to-green-900 shadow-md border-2 border-white">
       <div className="flex flex-1 items-center justify-center lg:navbar-start">
         <div className="dropdown">
           <div

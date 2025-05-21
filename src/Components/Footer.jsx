@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 const Footer = () => {
     return (
-        <footer className="rounded-xl bg-gradient-to-r from-green-200 via-green-600 to-green-900 text-white border-t border-green-800 px-4 py-8 mt-12">
+        <footer className="rounded-xl bg-gradient-to-r from-green-200 via-green-600 to-green-900 text-white border-2 border-white px-4 py-8 mt-12">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
         
         {/* Branding */}
