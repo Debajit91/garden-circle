@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 const Footer = () => {
     return (
-        <footer className="rounded-xl bg-gradient-to-r from-green-200 via-green-600 to-green-900 text-white border-t border-green-800 px-4 py-8 mt-12 max-w-7xl mx-auto ">
+        <footer className="rounded-xl bg-gradient-to-r from-green-200 via-green-600 to-green-900 text-white border-t border-green-800 px-4 py-8 mt-12">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
         
         {/* Branding */}
@@ -13,7 +13,7 @@ const Footer = () => {
         </div>
 
         {/* Quick Links */}
-        <div>
+        <div className='text-center'>
           <h3 className="text-lg font-semibold mb-2">Quick Links</h3>
           <ul className="space-y-2 text-sm text-gray-300">
             <li><Link to="/terms" className="hover:underline">Terms & Conditions</Link></li>
@@ -25,13 +25,13 @@ const Footer = () => {
         <div className='flex flex-col items-center'>
           <h3 className="text-lg font-semibold mb-2">Follow Us</h3>
           <div className="flex gap-4 text-xl">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-500">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-500">
               <FaFacebook />
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-sky-400">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-500">
               <FaTwitter />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-pink-400">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-500">
               <FaInstagram />
             </a>
           </div>
