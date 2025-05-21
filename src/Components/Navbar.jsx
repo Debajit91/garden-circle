@@ -55,7 +55,7 @@ const Navbar = () => {
   );
   return (
     <div className="rounded-xl navbar bg-gradient-to-r from-green-200 via-green-600 to-green-900 shadow-md">
-      <div className="navbar-start">
+      <div className="flex flex-1 items-center justify-center lg:navbar-start">
         <div className="dropdown">
           <div
             tabIndex={0}
@@ -97,20 +97,6 @@ const Navbar = () => {
         <ul className="menu flex items-center menu-horizontal px-1 space-x-2 text-white">
           {links}
         </ul>
-      </div>
-      <div className="navbar-end">
-        {/* {user ? (
-          <Link to="/dashboard" className="btn bg-purple-600 text-white border-0 hover:bg-purple-700 rounded-xl ml-4">
-            Dashboard
-          </Link>
-        ) : (
-          <Link
-            to="/auth/signup"
-            className="btn bg-purple-600 text-white border-0 hover:bg-purple-700 rounded-xl"
-          >
-            Signup
-          </Link>
-        )} */}
       </div>
     </div>
   );
