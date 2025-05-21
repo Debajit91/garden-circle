@@ -9,7 +9,7 @@ const ErrorPage = () => {
             <title>Error | 404</title>
             <meta
               name="description"
-              content="Welcome to Event Explorer - Discover and reserve seats at the best upcoming events!"
+              content="Emphasizes community and shared passion."
             />
           </Helmet>
     <div className="min-h-screen bg-white text-green-900 flex flex-col items-center justify-center p-8 rounded-xl">
