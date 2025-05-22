@@ -4,9 +4,17 @@ import './index.css'
 import App from './App.jsx'
 import { RouterProvider } from 'react-router'
 import router from './Routes/router.jsx'
+import AuthProvider from './Provider/AuthProvider.jsx'
+import { Toaster } from 'react-hot-toast';
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}></RouterProvider>
+    <AuthProvider>
+      
+      <Toaster position="top-center" />
+      <RouterProvider router={router}></RouterProvider>
+     
+    </AuthProvider>
   </StrictMode>,
 )

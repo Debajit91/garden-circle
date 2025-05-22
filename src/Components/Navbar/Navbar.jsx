@@ -1,8 +1,23 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import { Link, NavLink } from "react-router";
 import "./Navbar.css";
+import { AuthContext } from "../../Provider/AuthProvider";
 
 const Navbar = () => {
+  const { user, logOut } = useContext(AuthContext);
+  const [showDropdown, setShowDropdown] = useState(false);
+
+  const toggleDropdown = () => {
+    setShowDropdown(!showDropdown);
+  };
+
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        console.log("Logged out successfully");
+      })
+      .catch((error) => console.error(error));
+  };
   const links = (
     <>
       <li>
@@ -20,38 +35,46 @@ const Navbar = () => {
       <li>
         <NavLink to="/auth/my-tip">My Tip</NavLink>
       </li>
-      {/* {user ? (
-        <div className="flex items-center gap-4 relative group"> */}
-          {/* Profile photo with tooltip on hover */}
-          {/* <div className="relative group">
+
+      {user ? (
+        <div className="relative">
+          <div onClick={toggleDropdown} className="cursor-pointer group">
             <img
               src={user.photoURL || "/User.jpg"}
               alt="User"
-              className="w-10 h-10 rounded-full border-2 border-purple-500 cursor-pointer"
+              className="w-10 h-10 rounded-full border-2 border-white"
               title={user.displayName}
-            /> */}
-            {/* Tooltip */}
-            {/* <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-purple-900 text-white text-xs px-3 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition duration-200 z-10">
-              {user.displayName}
-            </div>
-          </div> */}
+            />
+          </div>
 
-          {/* Logout button */}
-          {/* <button
-            onClick={handleLogOut}
-            className="bg-purple-700 hover:bg-purple-800 text-white px-4 py-1 rounded-xl"
-          >
-            Logout
-          </button>
+          {/* Tooltip on hover */}
+          <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-purple-900 text-white text-xs px-3 py-1 rounded shadow-lg group-hover:opacity-100 opacity-0 transition duration-200 z-10">
+            {user.displayName}
+          </div>
+
+          {/* Dropdown logout menu */}
+          {showDropdown && (
+            <div className="absolute right-0 mt-2 w-28 bg-white shadow-md rounded-md z-20">
+              <button
+                onClick={() => {
+                  handleLogOut();
+                  setShowDropdown(false);
+                }}
+                className="w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100 text-left"
+              >
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <Link
           to="/auth/login"
-          className="bg-purple-700 hover:bg-purple-800 text-white px-4 py-1 rounded"
+          className="bg-green-700 hover:bg-green-800 text-white px-4 py-1 rounded"
         >
           Login
         </Link>
-      )} */}
+      )}
     </>
   );
   return (
