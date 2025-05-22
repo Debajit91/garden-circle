@@ -48,7 +48,7 @@ const Navbar = () => {
           </div>
 
           {/* Tooltip on hover */}
-          <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-purple-900 text-white text-xs px-3 py-1 rounded shadow-lg group-hover:opacity-100 opacity-0 transition duration-200 z-10">
+          <div className="absolute top-12 left-1/2 -translate-x-1/2 bg-green-900 text-white text-xs px-3 py-1 rounded shadow-lg group-hover:opacity-100 opacity-0 transition duration-200 z-10">
             {user.displayName}
           </div>
 
@@ -60,7 +60,7 @@ const Navbar = () => {
                   handleLogOut();
                   setShowDropdown(false);
                 }}
-                className="w-full px-4 py-2 text-sm text-red-600 hover:bg-gray-100 text-left"
+                className="w-full px-4 py-2 text-sm text-green-600 hover:bg-gray-100 text-left"
               >
                 Logout
               </button>
