@@ -21,9 +21,9 @@ const TipDetails = () => {
           <strong>Difficulty:</strong> {tip.difficulty}
         </p>
         <p>
-          <strong>Plant Type:</strong> {tip.plantType}
+          <strong>Topic:</strong> {tip.topic}
         </p>
-        <p className="text-gray-700">{tip.description}</p>
+        <p className="text-gray-700">Description: {tip.description}</p>
       </div>
     </div>
   );
