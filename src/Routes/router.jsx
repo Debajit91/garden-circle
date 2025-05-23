@@ -10,6 +10,7 @@ import GardenTip from "../Pages/GardenTip";
 import MyTip from "../Pages/MyTip";
 import ErrorPage from "../Pages/ErrorPage";
 import Loader from "../Components/Loader";
+import PrivateRoute from "../Provider/PrivateRoute";
 
 
 const router = createBrowserRouter([
@@ -47,11 +48,17 @@ const router = createBrowserRouter([
             },
             {
                 path: "/auth/garden-tip",
-                Component: GardenTip
+                element: (
+                    <PrivateRoute>
+                        <GardenTip></GardenTip>
+                    </PrivateRoute>)
             },
             {
                 path: "/auth/my-tip",
-                Component: MyTip
+                element: (
+                    <PrivateRoute>
+                        <MyTip></MyTip>
+                    </PrivateRoute>)
             }
         ]
     },
