@@ -11,61 +11,76 @@ import MyTip from "../Pages/MyTip";
 import ErrorPage from "../Pages/ErrorPage";
 import Loader from "../Components/Loader";
 import PrivateRoute from "../Provider/PrivateRoute";
-
+import TipDetails from "../Pages/TipDetails";
 
 const router = createBrowserRouter([
-    {
+  {
+    path: "/",
+    Component: HomeLayouts,
+    children: [
+      {
         path: "/",
-        Component: HomeLayouts,
-        children: [
-            {
-                path: "/",
-                loader: ()=> fetch('http://localhost:3000/gardeners/active'),
-                Component: Home,
-                hydrateFallbackElement: <Loader/> 
-            },
-            {
-                path: "explore-gardeners",
-                Component: ExploreGardeners
-            },
-            {
-                path: "browse-tips",
-                Component: BrowseTips,
-            },
-        ],
-    },
-    {
-        path: "/auth",
-        Component: AuthLayout,
-        children: [
-            {
-                path: "/auth/login",
-                Component: Login
-            },
-            {
-                path: "/auth/signup",
-                Component: SignUp
-            },
-            {
-                path: "/auth/garden-tip",
-                element: (
-                    <PrivateRoute>
-                        <GardenTip></GardenTip>
-                    </PrivateRoute>)
-            },
-            {
-                path: "/auth/my-tip",
-                element: (
-                    <PrivateRoute>
-                        <MyTip></MyTip>
-                    </PrivateRoute>)
-            }
-        ]
-    },
-    {
-        path: "*",
-        Component: ErrorPage,
-    }
-])
+        loader: () => fetch("http://localhost:3000/gardeners/active"),
+        Component: Home,
+        hydrateFallbackElement: <Loader />,
+      },
+      {
+        path: "explore-gardeners",
+        Component: ExploreGardeners,
+      },
+      {
+        path: "browse-tips",
+        loader: () => fetch("http://localhost:3000/sharedTips"),
+        hydrateFallbackElement: <Loader />,
+        Component: BrowseTips,
+      },
+    ],
+  },
+  {
+    path: "/auth",
+    Component: AuthLayout,
+    children: [
+      {
+        path: "/auth/login",
+        Component: Login,
+      },
+      {
+        path: "/auth/signup",
+        Component: SignUp,
+      },
+      {
+        path: "/auth/garden-tip",
+        element: (
+          <PrivateRoute>
+            <GardenTip></GardenTip>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/auth/my-tip",
+        element: (
+          <PrivateRoute>
+            <MyTip></MyTip>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/auth/tip-details/:id",
+        element: (
+          <PrivateRoute>
+            <TipDetails></TipDetails>
+          </PrivateRoute>
+        ),
+        loader: ({params}) =>
+          fetch(`http://localhost:3000/sharedTips/${params.id}`),
+      },
+    ],
+  },
+
+  {
+    path: "*",
+    Component: ErrorPage,
+  },
+]);
 
 export default router;

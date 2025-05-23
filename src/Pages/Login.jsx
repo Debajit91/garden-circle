@@ -1,35 +1,47 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useState} from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { AuthContext } from '../Provider/AuthProvider';
 import { Link, useNavigate } from 'react-router';
+import toast from 'react-hot-toast';
 
 
 const Login = () => {
   const { logIn, googleSignIn } = useContext(AuthContext);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const from = location.state?.from?.pathname || '/';
 
-  const handleEmailLogin = async (e) => {
+  const handleEmailLogin = (e) => {
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-
-    try {
-      await logIn(email, password);
-      navigate('/');
-    } catch (err) {
-      setError(err.message);
-    }
+    
+     logIn(email, password)
+     .then((result)=>{
+      const user = result.user;
+      const displayName = user.displayName || user.email;
+      toast.success(`${displayName}, Logged in Successful!`);
+      navigate(from, {replace: true});
+     }).      
+     catch ((err)=> {
+      toast.error(err.message);
+      setError(err.message)
+    })
   };
 
-  const handleGoogleLogin = async () => {
-    try {
-      await googleSignIn();
-      navigate('/');
-    } catch (err) {
-      setError(err.message);
-    }
+  const handleGoogleLogin = () => {
+    googleSignIn()
+    .then((result)=>{
+      const user = result.user;
+      const displayName = user.displayName || user.email;
+      toast.success(`${displayName}, Logged in with Google Successful!`)
+      navigate(from, {replace: true});
+    })
+    . catch ((err) => {
+      toast.error(err.message);
+      setError(error.message);
+    })
   };
 
   return (
