@@ -45,10 +45,10 @@ const Login = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto my-10 p-8 rounded-xl shadow-lg border border-gray-200">
+    <div className="max-w-md bg-gradient-to-b from-green-200 via-green-600 to-green-900 mx-auto my-10 p-8 rounded-xl shadow-lg border border-gray-200">
       <h2 className="text-2xl font-semibold text-center mb-6 text-green-900">Login to GardenCircle</h2>
 
-      <form onSubmit={handleEmailLogin} className="space-y-4">
+      <form onSubmit={handleEmailLogin} className="space-y-4 ">
         <div>
           <label className="mb-1 font-medium">Email</label>
           <input type="email" name="email" placeholder='Email' required className="w-full border rounded-md px-3 py-2" />

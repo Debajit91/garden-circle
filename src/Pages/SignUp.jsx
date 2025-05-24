@@ -52,7 +52,7 @@ const SignUp = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto my-10 p-8 rounded-xl shadow-lg border border-gray-200">
+    <div className="max-w-md bg-gradient-to-b from-green-200 via-green-600 to-green-900 mx-auto my-10 p-8 rounded-xl shadow-lg border border-gray-200">
       <h2 className="text-2xl font-semibold text-center mb-6 text-green-900">SignUp</h2>
 
       <form onSubmit={handleSignUP} className="space-y-4">
