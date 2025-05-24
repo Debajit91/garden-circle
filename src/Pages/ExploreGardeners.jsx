@@ -1,13 +1,26 @@
+import Lottie from "lottie-react";
+import loadingAnimation from "../assets/loading.json";
 import React, { useEffect, useState } from "react";
 
 const ExploreGardeners = () => {
   const [gardeners, setGardeners] = useState([]);
-
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     fetch("http://localhost:3000/explore-gardeners")
       .then(res => res.json())
-      .then(data => setGardeners(data));
+      .then(data => {
+        setGardeners(data);
+        setLoading(false);
+      });
   }, []);
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <Lottie animationData={loadingAnimation} className="w-64 h-64" loop autoplay />
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">

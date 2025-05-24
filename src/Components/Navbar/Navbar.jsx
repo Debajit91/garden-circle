@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 import "./Navbar.css";
 import { AuthContext } from "../../Provider/AuthProvider";
+import gardenAnimation from '../../assets/animationLottie.json';
+import Lottie from "lottie-react";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
@@ -95,6 +97,9 @@ const Navbar = () => {
   );
   return (
     <div className="rounded-xl navbar bg-gradient-to-r from-green-200 via-green-600 to-green-900 shadow-md border-2 border-white">
+      <div className="w-24 h-24 md:w-32 md:h-32 mx-auto" >
+        <Lottie animationData={gardenAnimation} loop={true} />
+      </div>
       <div className="flex flex-1 items-center justify-center lg:navbar-start">
         <div className="dropdown">
           <div

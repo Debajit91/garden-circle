@@ -3,6 +3,7 @@ import React from 'react';
 const FeaturedGardener = ({gardeners}) => {
     return (
         <section>
+          
       <h2 className="text-2xl py-4 text-center bg-gradient-to-r from-green-200 via-green-600 to-green-900 shadow-md border-2 border-white rounded-xl font-bold mb-4">Featured Gardeners</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {gardeners.map((gardener) => (
