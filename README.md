@@ -1,6 +1,6 @@
 # 🌿 GardenCircle
 
-**Live Site:** [https://gardencircle.web.app](https://gardencircle.web.app)
+**Live Site:** [https://gardencircle2025.web.app](https://gardencircle2025.web.app)
 
 ---
 
