@@ -6,7 +6,7 @@ const ExploreGardeners = () => {
   const [gardeners, setGardeners] = useState([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    fetch("http://localhost:3000/explore-gardeners")
+    fetch("https://gardencircle.vercel.app/explore-gardeners")
       .then(res => res.json())
       .then(data => {
         setGardeners(data);

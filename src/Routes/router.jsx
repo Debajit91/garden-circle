@@ -21,7 +21,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        loader: () => fetch("http://localhost:3000/gardeners/active"),
+        loader: () => fetch("https://gardencircle.vercel.app/gardeners/active"),
         Component: Home,
         hydrateFallbackElement: <Loader />,
       },
@@ -31,7 +31,7 @@ const router = createBrowserRouter([
       },
       {
         path: "browse-tips",
-        loader: () => fetch("http://localhost:3000/sharedTips"),
+        loader: () => fetch("https://gardencircle.vercel.app/sharedTips"),
         hydrateFallbackElement: <Loader />,
         Component: BrowseTips,
       },
@@ -81,7 +81,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: ({params}) =>
-          fetch(`http://localhost:3000/sharedTips/${params.id}`),
+          fetch(`https://gardencircle.vercel.app/sharedTips/${params.id}`),
       },
     ],
   },

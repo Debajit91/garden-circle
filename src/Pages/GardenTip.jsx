@@ -25,7 +25,7 @@ const GardenTip = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    fetch("http://localhost:3000/sharedTips",{
+    fetch("https://gardencircle.vercel.app/sharedTips",{
       method: 'POST',
       headers: {
         'content-type': 'application/json',

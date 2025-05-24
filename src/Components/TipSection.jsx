@@ -7,7 +7,7 @@ const TipSection = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(()=>{
-        fetch('http://localhost:3000/sharedTips/trending')
+        fetch('https://gardencircle.vercel.app/sharedTips/trending')
         .then(res => res.json())
         .then(data =>{
             setTrendingTips(data);

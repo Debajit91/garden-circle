@@ -15,7 +15,7 @@ const MyTip = () => {
     if (user && user.email) {
       const emailParam = encodeURIComponent(user.email.trim());
       console.log("Encoded email param:", emailParam);
-      fetch(`http://localhost:3000/sharedTips/user?email=${emailParam}`)
+      fetch(`https://gardencircle.vercel.app/sharedTips/user?email=${emailParam}`)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
           return res.json();
@@ -55,7 +55,7 @@ const MyTip = () => {
     });
 
     if(result.isConfirmed){
-      const res =await fetch(`http://localhost:3000/sharedTips/${id}`,{
+      const res =await fetch(`https://gardencircle.vercel.app/sharedTips/${id}`,{
         method: 'DELETE',
       });
 

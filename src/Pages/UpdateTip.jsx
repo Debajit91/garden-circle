@@ -9,7 +9,7 @@ const UpdateTip = () => {
   const [tip, setTip] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/sharedTips/${id}`)
+    fetch(`https://gardencircle.vercel.app/sharedTips/${id}`)
       .then((res) => res.json())
       .then((data) => setTip(data));
   }, [id]);
@@ -27,7 +27,7 @@ const UpdateTip = () => {
       availability: form.availability.value,
     };
 
-    fetch(`http://localhost:3000/sharedTips/update/${id}`, {
+    fetch(`https://gardencircle.vercel.app/sharedTips/update/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedTip),

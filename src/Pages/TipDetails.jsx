@@ -16,7 +16,7 @@ const TipDetails = () => {
     if (liked) return;
 
     
-      const res = await fetch(`http://localhost:3000/sharedTips/like/${id}`, {
+      const res = await fetch(`https://gardencircle.vercel.app/sharedTips/like/${id}`, {
         method: 'PATCH',
         headers: {
           'content-type': 'application/json',
