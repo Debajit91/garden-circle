@@ -1,15 +1,33 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useLoaderData } from "react-router";
 
 const BrowseTips = () => {
   const sharedTips = useLoaderData();
   const publicTips = sharedTips.filter((tip) => tip.availability === "Public");
+  const [selectedDifficulty, setSelectedDifficulty] = useState('');
 
+  const filteredTips = selectedDifficulty? publicTips.filter(tip => 
+    tip.difficulty === selectedDifficulty)
+    :publicTips;
   return (
     <div className="container mx-auto px-4 py-10">
       <h2 className="text-2xl font-bold text-green-900 mb-6 text-center">
         Some Tips You Can Find
       </h2>
+
+      <div className="mb-6 text-center">
+        <label className="mr-2 font-semibold">Filter by Difficulty:</label>
+        <select
+          value={selectedDifficulty}
+          onChange={(e) => setSelectedDifficulty(e.target.value)}
+          className="border px-3 py-2 rounded text-green-900"
+        >
+          <option value="">All</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
 
       <table className="table-auto w-full border-collapse border border-gray-300">
         <thead>
@@ -21,7 +39,7 @@ const BrowseTips = () => {
           </tr>
         </thead>
         <tbody>
-          {publicTips.map((tip) => (
+          {filteredTips.map((tip) => (
             <tr
               key={tip._id}
               className="hover:bg-green-50 hover:text-green-700"
@@ -45,10 +63,10 @@ const BrowseTips = () => {
               </td>
             </tr>
           ))}
-          {publicTips.length === 0 && (
+          {filteredTips.length === 0 && (
             <tr>
               <td colSpan="4" className="text-center py-4 text-gray-500">
-                No public tips found.
+                No tips found for selected difficulty.
               </td>
             </tr>
           )}
