@@ -1,6 +1,6 @@
 import Lottie from "lottie-react";
-import loadingAnimation from "../assets/loading.json";
 import React, { useEffect, useState } from "react";
+import Loader from "../Components/Loader";
 
 const ExploreGardeners = () => {
   const [gardeners, setGardeners] = useState([]);
@@ -15,11 +15,7 @@ const ExploreGardeners = () => {
   }, []);
 
   if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <Lottie animationData={loadingAnimation} className="w-64 h-64" loop autoplay />
-      </div>
-    );
+    return <Loader/>
   }
 
   return (
