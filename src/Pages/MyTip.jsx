@@ -1,47 +1,76 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import Loader from "../Components/Loader";
+import { useNavigate } from "react-router";
+import Swal from "sweetalert2";
 
 const MyTip = () => {
   const { user } = useContext(AuthContext);
   const [tips, setTips] = useState([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
-  console.log("User email:", user?.email);
-  if (user && user.email) {
-    const emailParam = encodeURIComponent(user.email.trim());
-    console.log("Encoded email param:", emailParam);
-    fetch(`http://localhost:3000/sharedTips/user?email=${emailParam}`)
-      .then(res => {
-        if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
-        return res.json();
-      })
-      .then(data => {
-        setTips(data);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error("Fetch failed:", error);
-        setLoading(false);
-      });
+    console.log("User email:", user?.email);
+    if (user && user.email) {
+      const emailParam = encodeURIComponent(user.email.trim());
+      console.log("Encoded email param:", emailParam);
+      fetch(`http://localhost:3000/sharedTips/user?email=${emailParam}`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          setTips(data);
+          setLoading(false);
+        })
+        .catch((error) => {
+          console.error("Fetch failed:", error);
+          setLoading(false);
+        });
+    }
+  }, [user]);
+
+  if (loading) return <Loader />;
+
+  if (!Array.isArray(tips)) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-10 text-center text-red-600">
+        Error: Unexpected data format received from server.
+      </div>
+    );
   }
-}, [user]);
 
-if(loading) return <Loader/>
+  const handleUpdate = (id) =>{
+    navigate(`/auth/update-tip/${id}`);
+  }
 
-if (!Array.isArray(tips)) {
+  const handleDelete = async (id) =>{
+    const result = await Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, delete it!' 
+    });
+
+    if(result.isConfirmed){
+      const res =await fetch(`http://localhost:3000/sharedTips/${id}`,{
+        method: 'DELETE',
+      });
+
+      if(res.ok){
+        const remainingTips = tips.filter(tip => tip._id !== id);
+        setTips(remainingTips);
+        Swal.fire('Deleted!', 'Your Tip Has Been Deleted', 'success');
+      } else{
+        Swal.fire('Error!', 'Failed To Delete Tip', 'error');
+      }
+    }
+  }
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10 text-center text-red-600">
-      Error: Unexpected data format received from server.
-    </div>
-  );
-}
-
-  
-
-  return (
-     <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="max-w-7xl mx-auto px-4 py-10">
       <h2 className="text-2xl font-bold text-green-800 mb-6 text-center">
         Your Shared Tips
       </h2>
@@ -73,6 +102,20 @@ if (!Array.isArray(tips)) {
                       className="w-96 h-32 object-cover rounded mx-auto"
                       src={tip.imageUrl}
                     />
+                  </td>
+                  <td className="border px-4 py-2 space-x-2">
+                    <button
+                      onClick={() => handleUpdate(tip._id)}
+                      className="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-800"
+                    >
+                      Update
+                    </button>
+                    <button
+                      onClick={() => handleDelete(tip._id)}
+                      className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-800"
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))}

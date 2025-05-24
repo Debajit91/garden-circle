@@ -33,7 +33,7 @@ const Navbar = () => {
         <NavLink to="/auth/garden-tip">Share A Garden Tip</NavLink>
       </li>
       <li>
-        <NavLink to="/auth/my-tip">My Tip</NavLink>
+        <NavLink to="/auth/my-tip">My Tips</NavLink>
       </li>
 
       {user ? (

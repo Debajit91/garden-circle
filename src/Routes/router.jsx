@@ -12,6 +12,7 @@ import ErrorPage from "../Pages/ErrorPage";
 import Loader from "../Components/Loader";
 import PrivateRoute from "../Provider/PrivateRoute";
 import TipDetails from "../Pages/TipDetails";
+import UpdateTip from "../Pages/UpdateTip";
 
 const router = createBrowserRouter([
   {
@@ -61,6 +62,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyTip></MyTip>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/auth/update-tip/:id",
+        element: (
+          <PrivateRoute>
+            <UpdateTip></UpdateTip>
           </PrivateRoute>
         ),
       },
